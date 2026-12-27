@@ -5,7 +5,7 @@ const projects = {
       "A server can miss one health check and be fine a second later. I wanted to keep traffic moving through brief glitches and still take a failing server out of rotation.",
       [
         "Routing requests",
-        "I grouped servers by service. For each request, the proxy increments a shared counter in MongoDB and uses it to pick the next healthy server in round-robin order. It streams the request and response bodies in both directions.",
+        "I grouped servers by service. For each request, the proxy increments a shared counter and picks the next healthy server in round-robin order. It streams the request and response bodies in both directions.",
       ],
       [
         "Handling failures",
@@ -24,14 +24,14 @@ const projects = {
   board: {
     title: "Team issue tracker",
     body: [
-      "Dragging a card from one list to another changes more than its status. It leaves a gap in the first list, shifts cards in the second and needs to preserve the discussion attached to the issue.",
+      "I built a board that shows who owns each issue and where it stands in the team’s workflow. Each card keeps the issue’s details, assignees, and discussion together.",
       [
-        "Updating the board",
-        "I built the board in React and TypeScript. When someone drops a card, I update the cached issue lists with RTK Query so the move appears immediately. The app refreshes the lists after the API responds.",
+        "Moving issues",
+        "The React board lets teammates reorder cards within a list or move them between lists. When a card is dropped, the app sends its destination and position to the API. RTK Query refreshes the board after the server responds.",
       ],
       [
-        "Saving the order",
-        "The Node.js API uses Prisma and MySQL. Within one list, it shifts only the cards between the old and new positions. Across lists, it closes the gap, opens a spot in the destination and restores the issue’s assignees and comments.",
+        "Saving the board",
+        "The Node.js API saves the order in MySQL through Prisma. It updates only the positions affected by a move. When a card changes lists, the API closes the gap in the original list, makes room in the destination, and carries over the assignees and comments.",
       ],
     ],
     links: [
@@ -42,14 +42,14 @@ const projects = {
   recipes: {
     title: "Rapidious recipe search",
     body: [
-      "If you type “risoto” and select mushrooms and spinach, a useful search should forgive the typo and still require both ingredients.",
+      "Rapidious helps you find a recipe before you finish typing its name. Pick a suggestion, then narrow the results to dishes you can make with the ingredients you have.",
       [
-        "Matching a dish",
-        "I built a Flask API that splits the dish name into search terms. OpenSearch uses fuzzy matching for title suggestions and recipe results. A separate filter requires every selected ingredient to appear in the recipe’s tags.",
+        "Suggestions as you type",
+        "I indexed recipe titles in OpenSearch and built a lightweight Flask endpoint for the suggestion dropdown. It returns up to ten matching titles and uses fuzzy matching so typos like “risoto” can still surface risotto recipes.",
       ],
       [
         "Narrowing the results",
-        "The React interface lets you combine a minimum rating with ranges for calories, protein, fat and sodium. The API sorts matching recipes by relevance, rating or a nutrient and returns ten results at a time.",
+        "The full search requires every selected ingredient to be present and lets you filter by rating, calories, protein, fat, and sodium. You can sort the results by relevance, rating, or a nutrient.",
       ],
     ],
     links: [
