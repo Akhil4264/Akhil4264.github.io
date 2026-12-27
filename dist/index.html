@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Akhil Dekarla — Software Engineer</title>
+    <meta
+      name="description"
+      content="Akhil Dekarla’s software engineering portfolio. Explore my work on power grid analysis at EDGE Industries, cloud storage at Hexagon and personal projects."
+    />
+    <meta name="theme-color" content="#f6f5f0" />
+    <link rel="icon" href="assets/mark.svg" />
+    <link
+      rel="preload"
+      href="assets/anton.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="assets/road.webp" as="image" />
+    <link rel="stylesheet" href="style.css?v=20" />
+    <script src="paper.js?v=16" defer></script>
+    <script src="site.js?v=18" defer></script>
+    <link rel="stylesheet" href="cinema.css?v=18" />
+    <link rel="stylesheet" href="journey.css?v=15" />
+    <script src="journey.js?v=15" defer></script>
+    <script>
+      if (!location.hash || location.hash === "#home")
+        document.documentElement.classList.add("on-set");
+    </script>
+    <script
+      src="cinema.js?v=15"
+      onerror="document.documentElement.classList.remove('on-set')"
+      defer
+    ></script>
+  </head>
+  <body>
+    <svg
+      width="0"
+      height="0"
+      class="definitions"
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <symbol id="github" viewBox="0 0 24 24">
+          <path
+            fill="currentColor"
+            d="M12 .65a11.63 11.63 0 0 0-3.68 22.66c.58.1.79-.25.79-.56v-2.16c-3.24.7-3.92-1.37-3.92-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.78 2.73 1.27 3.39.97.1-.75.4-1.27.74-1.56-2.59-.29-5.31-1.29-5.31-5.75 0-1.27.45-2.31 1.2-3.13-.12-.3-.52-1.48.11-3.08 0 0 .98-.31 3.2 1.2a11.1 11.1 0 0 1 5.83 0c2.22-1.51 3.2-1.2 3.2-1.2.63 1.6.23 2.78.11 3.08.75.82 1.2 1.86 1.2 3.13 0 4.47-2.73 5.45-5.32 5.74.42.36.79 1.07.79 2.16v3.2c0 .31.21.67.8.56A11.63 11.63 0 0 0 12 .65Z"
+          />
+        </symbol>
+        <symbol
+          id="download"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 3V15M7 10L12 15L17 10M4 16V20H20V16" />
+        </symbol>
+        <symbol id="outward" viewBox="0 0 24 24">
+          <path
+            d="M5 19 19 5M5 5h14v14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+        </symbol>
+        <linearGradient id="face" x2="1" y2=".6">
+          <stop stop-color="#46443e" />
+          <stop offset=".36" stop-color="#252522" />
+          <stop offset="1" stop-color="#121211" />
+        </linearGradient>
+        <linearGradient id="rim" x2=".99" y2=".16">
+          <stop stop-color="#c8bba4" />
+          <stop offset=".3" stop-color="#625f57" />
+          <stop offset=".8" stop-color="#272622" />
+          <stop offset="1" stop-color="#b87556" />
+        </linearGradient>
+        <linearGradient id="hinge" x2=".82" y2=".74">
+          <stop stop-color="#d1cbbd" />
+          <stop offset=".1" stop-color="#706960" />
+          <stop offset=".44" stop-color="#363531" />
+          <stop offset=".9" stop-color="#242423" />
+          <stop offset="1" stop-color="#111" />
+        </linearGradient>
+        <linearGradient id="shine" x2="0" y2="1">
+          <stop stop-color="#fff5da" stop-opacity=".17" />
+          <stop offset=".07" stop-color="#fff" stop-opacity="0" />
+          <stop offset=".91" stop-color="#000" stop-opacity=".16" />
+          <stop offset="1" stop-color="#000" stop-opacity=".47" />
+        </linearGradient>
+        <pattern
+          id="stripes"
+          x="88"
+          y="0"
+          width="132"
+          height="65"
+          patternUnits="userSpaceOnUse"
+          patternTransform="skewX(-32)"
+        >
+          <rect width="132" height="65" fill="#141413" />
+          <rect width="65" height="65" fill="#f8f0dc" />
+        </pattern>
+        <filter id="texture" x="0" y="0" width="100%" height="100%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency=".78"
+            numOctaves="3"
+            stitchTiles="stitch"
+          />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+        <g id="bolt">
+          <circle cy="2" r="10" fill="#090908" />
+          <circle r="9" fill="url(#rim)" stroke="#e1d7c5" stroke-width=".8" />
+          <circle r="6" fill="url(#hinge)" />
+          <path d="M-4 3L4-3" stroke="#070706" stroke-width="2.8" />
+        </g>
+        <g id="stick">
+          <rect
+            x="80"
+            y="0"
+            width="640"
+            height="65"
+            rx="5"
+            fill="url(#stripes)"
+            stroke="#0b0b0b"
+            stroke-width="3"
+          />
+          <rect
+            x="80"
+            y="0"
+            width="640"
+            height="65"
+            rx="5"
+            stroke="url(#rim)"
+            stroke-width="1.5"
+            fill="url(#shine)"
+          />
+          <rect
+            x="80"
+            y="0"
+            width="640"
+            height="65"
+            filter="url(#texture)"
+            opacity=".22"
+          />
+        </g>
+      </defs>
+    </svg>
+    <div class="opening" hidden aria-label="Portfolio opening" role="region">
+      <div class="opening-bar">
+        <svg
+          width="62"
+          height="39"
+          viewBox="0 0 74 44"
+          aria-label="AD"
+          role="img"
+        >
+          <g
+            fill="currentColor"
+            fill-rule="evenodd"
+            transform="skewX(-12) translate(9 0)"
+          >
+            <path
+              d="M0 41 8 3h15l7 38H19l-1-6h-6l-1 6Zm13-14h4l-2-15Z M31 3h13Q57 3 57 15v14Q57 41 44 41H31Zm10 9v20h2q3 0 3-4V16q0-4-3-4Z"
+            />
+            <path fill="#ff5126" d="M59 32h9v9h-9Z" />
+          </g>
+        </svg>
+        <button class="skip-intro">Skip intro</button>
+      </div>
+      <button
+        class="slate"
+        aria-label="Clap to enter Akhil Dekarla’s portfolio"
+      >
+        <svg viewBox="0 0 800 800" aria-hidden="true" overflow="visible">
+          <g class="prop">
+            <path
+              d="M80 345H722V703Q722 718 707 718H96Q80 718 80 703Z"
+              fill="#060605"
+              stroke="#252421"
+              stroke-width="2"
+            />
+            <rect
+              x="80"
+              y="329"
+              width="640"
+              height="382"
+              rx="12"
+              fill="url(#face)"
+              stroke="url(#rim)"
+              stroke-width="2.2"
+            />
+            <path d="M82 382H718" stroke="#0b0b0b" stroke-width="9" />
+            <use href="#stick" transform="translate(0 380) scale(1 -1)" />
+            <g class="arm"><use href="#stick" y="249" /></g>
+            <path
+              d="M81 284Q81 253 111 253Q130 253 139 270L195 363Q202 381 184 381H82Z"
+              fill="#090908"
+              transform="translate(3 4)"
+            />
+            <path
+              d="M81 284Q81 253 111 253Q130 253 139 270L195 363Q202 381 184 381H82Z"
+              fill="url(#hinge)"
+              stroke="url(#rim)"
+              stroke-width="2"
+            />
+            <use href="#bolt" x="112" y="282" />
+            <use href="#bolt" x="108" y="354" />
+            <use href="#bolt" x="163" y="354" />
+            <path
+              d="M109 329V313L120 327V311"
+              fill="none"
+              stroke="#a39985"
+              stroke-width="1.75"
+              opacity=".66"
+            />
+            <g fill="#f8f2e6">
+              <text
+                x="400"
+                y="490"
+                text-anchor="middle"
+                font-family="Anton, sans-serif"
+                font-size="95"
+                letter-spacing="-2.2"
+              >
+                AKHIL DEKARLA
+                <tspan fill="#ff5022">.</tspan>
+              </text>
+              <path
+                d="M104 516H696M104 624H696M303 516V624M499 516V624"
+                stroke="#ebe5d9"
+                stroke-width="2.4"
+                opacity=".92"
+              />
+              <g class="labels">
+                <text x="120" y="544">SCENE</text>
+                <text x="322" y="544">TAKE</text>
+                <text x="518" y="544">ROLL</text>
+                <text class="slate-label" x="120" y="670">ROLE</text>
+              </g>
+              <g
+                font-family="Caveat, cursive"
+                font-size="73"
+                font-weight="700"
+                text-anchor="middle"
+              >
+                <text
+                  class="scene-number"
+                  x="207"
+                  y="608"
+                  transform="rotate(-5 207 608)"
+                >
+                  01
+                </text>
+                <text
+                  class="take-number"
+                  x="408"
+                  y="607"
+                  transform="rotate(-5 408 607)"
+                  fill="#ff5a2c"
+                >
+                  01
+                </text>
+                <text x="600" y="608" transform="rotate(-4 600 608)">A</text>
+                <text
+                  class="slate-caption"
+                  x="443"
+                  y="683"
+                  font-size="56"
+                  transform="rotate(-2 443 683)"
+                >
+                  Software Engineer
+                </text>
+              </g>
+            </g>
+            <rect
+              x="82"
+              y="380"
+              width="636"
+              height="328"
+              filter="url(#texture)"
+              opacity=".12"
+            />
+            <path d="M89 703H704" stroke="#fff" opacity=".09" />
+          </g>
+        </svg>
+      </button>
+      <span class="clock" aria-hidden="true"
+        ><i></i><span>00:00:00:00</span></span
+      >
+      <button class="begin"><span class="mouse"></span>Scroll to begin</button>
+    </div>
+    <audio id="track" loop preload="auto" src="assets/second-gear.mp3"></audio>
+    <audio id="clack" preload="auto" src="assets/clack.wav"></audio>
+    <button class="player" aria-label="Play soundtrack" title="Play soundtrack">
+      <span class="transport">
+        <svg viewBox="0 0 20 20" aria-hidden="true">
+          <path class="play" d="M5 3L17 10 5 17Z" />
+          <path class="pause" d="M4 3H8V17H4ZM12 3H16V17H12Z" />
+        </svg>
+      </span>
+      <span class="song">Second Gear</span>
+      <span class="equalizer" aria-hidden="true"
+        ><i></i><i></i><i></i><i></i><i></i
+      ></span>
+    </button>
+    <div
+      class="route"
+      role="slider"
+      tabindex="0"
+      aria-label="Scroll through portfolio"
+      aria-orientation="vertical"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+      hidden
+    >
+      <div class="trail"></div>
+      <svg
+        class="rider"
+        viewBox="0 0 44 76"
+        aria-hidden="true"
+        fill="#141518"
+        stroke="#171517"
+        stroke-linejoin="round"
+        stroke-linecap="round"
+      >
+        <g stroke="#fff3dc" stroke-width="3" paint-order="stroke">
+          <rect x="16" y="1" width="12" height="74" rx="5" />
+          <path
+            d="M14 9H30L32 25L39 32L37 46L42 56L37 58L32 53L27 66H17L12 53L7 58L2 56L7 46L5 32L12 25Z"
+          />
+        </g>
+        <path
+          d="M14 9L22 6L30 9L32 23L27 48L30 59L25 68H19L14 59L17 48L12 23Z"
+          fill="#fb4219"
+          stroke-width="2"
+        />
+        <path d="M17 10H27" stroke="#ffcea2" stroke-width="2" />
+        <path
+          d="M13 29L9 36L7 47M31 29L35 36L37 47"
+          fill="none"
+          stroke-width="8"
+        />
+        <path d="M6 47H38M10 47L5 55M34 47L39 55" stroke-width="3" />
+        <path d="M11 34L14 19Q22 13 30 19L33 34L22 41Z" />
+        <path d="M11 29L15 23M33 29L29 23" stroke="#ff5722" stroke-width="3" />
+        <circle cx="22" cy="35" r="10" fill="#ff4b18" stroke-width="2" />
+        <path d="M15 36Q22 40 29 36L28 41Q22 45 16 41Z" />
+        <path
+          d="M20 28Q16 29 16 32M19 62H25"
+          stroke="#fff6df"
+          stroke-width="3"
+        />
+      </svg>
+    </div>
+    <a class="skip" href="#projects">Skip to projects</a>
+    <main tabindex="-1">
+      <section class="hero" id="home" aria-label="Introduction">
+        <header>
+          <a class="brand" href="#home" aria-label="Akhil Dekarla home"
+            ><img src="assets/mark.svg" alt="" width="66" height="44"
+          /></a>
+          <nav id="navigation" aria-label="Main">
+            <a href="#projects">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="#skills">Skills</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+            <a
+              href="assets/Akhil-Dekarla-Resume.pdf"
+              download="Akhil-Dekarla-Resume.pdf"
+              class="nav-resume resume"
+              title="Download Resume"
+              ><span>Resume</span
+              ><svg width="18" height="18" aria-hidden="true">
+                <use href="#download" /></svg
+            ></a>
+          </nav>
+          <a
+            class="github"
+            href="https://github.com/Akhil4264"
+            target="_blank"
+            rel="noopener"
+            ><svg width="20" height="20" aria-hidden="true">
+              <use href="#github" /></svg
+            >GitHub</a
+          ><button
+            class="menu"
+            aria-controls="navigation"
+            aria-label="Menu"
+            aria-expanded="false"
+          >
+            <span></span><span></span>
+          </button>
+        </header>
+        <div class="intro">
+          <div class="kicker">Software Engineer</div>
+          <h1>Akhil<br />Dekarla<span>.</span></h1>
+          <p>
+            I build APIs, backend services, and web apps that make complex
+            systems easier to use.
+          </p>
+          <div class="actions">
+            <a class="pill" href="#projects">View projects</a>
+            <a class="text-link" href="#experience">Experience</a>
+          </div>
+        </div>
+        <div class="valley" aria-hidden="true"><div class="skyline"></div></div>
+      </section>
+
+      <section id="projects" class="dark panel">
+        <h2>Selected projects<span>.</span></h2>
+        <div class="works">
+          <article>
+            <button
+              class="cover"
+              type="button"
+              data-project="proxy"
+              aria-haspopup="dialog"
+            >
+              <img
+                src="assets/proxy.svg"
+                alt=""
+                width="150"
+                height="106"
+                class="print"
+              />
+              <span class="metadata">Node.js / Express / MongoDB</span>
+              <span class="project-title"
+                >Reverse proxy &amp; load balancer</span
+              >
+            </button>
+            <p>
+              A reverse proxy that rotates traffic across healthy servers, takes
+              failing servers out of rotation and brings them back when they
+              recover.
+            </p>
+          </article>
+          <article>
+            <button
+              class="cover"
+              type="button"
+              data-project="board"
+              aria-haspopup="dialog"
+            >
+              <img
+                src="assets/board.svg?v=3"
+                alt=""
+                width="150"
+                height="106"
+                class="print"
+              />
+              <span class="metadata">React / TypeScript / Node.js / MySQL</span>
+              <span class="project-title">Team issue tracker</span>
+            </button>
+            <p>
+              A project board where teammates can assign issues, discuss them
+              and move cards between lists without waiting for a server
+              response.
+            </p>
+          </article>
+          <article>
+            <button
+              class="cover"
+              type="button"
+              data-project="recipes"
+              aria-haspopup="dialog"
+            >
+              <img
+                src="assets/recipes.svg"
+                alt=""
+                width="150"
+                height="106"
+                class="print"
+              />
+              <span class="metadata">Python / Flask / OpenSearch / React</span>
+              <span class="project-title">Rapidious recipe search</span>
+            </button>
+            <p>
+              A recipe search engine that tolerates typos in dish names while
+              matching every ingredient you select.
+            </p>
+          </article>
+          <article>
+            <button
+              class="cover"
+              type="button"
+              data-project="limiter"
+              aria-haspopup="dialog"
+            >
+              <img
+                src="assets/limiter.svg"
+                alt=""
+                width="150"
+                height="106"
+                class="print"
+              />
+              <span class="metadata">Python / FastAPI / Redis / Docker</span>
+              <span class="project-title">Distributed rate limiter</span>
+            </button>
+            <p>
+              A shared request limit for each IP address, even when Nginx sends
+              a client’s requests to different API servers.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section
+        class="split panel"
+        id="experience"
+        aria-labelledby="experience-heading"
+      >
+        <h2 id="experience-heading">Work experience<span>.</span></h2>
+        <div class="history">
+          <section>
+            <div class="kicker">
+              <span><time datetime="2025-10">Oct 2025</time> – Present</span>
+            </div>
+            <h3>
+              <button
+                type="button"
+                class="cover"
+                data-work="edge"
+                aria-haspopup="dialog"
+              >
+                EDGE Industries
+              </button>
+            </h3>
+            <div class="role">Software Engineer <span>Remote</span></div>
+            <p>
+              I build Python services for power grid analysis and data pipelines
+              that process about <strong>60 million rows a day</strong>.
+            </p>
+          </section>
+          <section>
+            <div class="kicker">
+              <span
+                ><time datetime="2025-01">Jan 2025</time> –
+                <time datetime="2025-10">Oct 2025</time></span
+              >
+            </div>
+            <h3>
+              <button
+                type="button"
+                class="cover"
+                data-work="hexagon"
+                aria-haspopup="dialog"
+              >
+                Hexagon
+              </button>
+            </h3>
+            <div class="role">
+              Software Developer <span>Hyderabad, Telangana</span>
+            </div>
+            <p>
+              I built C++17 cloud storage components used by three teams across
+              <strong>13 providers</strong> and cut a 6 GB upload from seven
+              minutes to two and a half.
+            </p>
+          </section>
+        </div>
+      </section>
+
+      <section class="split panel" id="skills">
+        <h2>Skills<span>.</span></h2>
+        <dl>
+          <div>
+            <dt>Languages</dt>
+            <dd>Python, C++17, JavaScript, SQL</dd>
+          </div>
+          <div>
+            <dt>Web development</dt>
+            <dd>Node.js, Express, React, EJS, HTML, CSS</dd>
+          </div>
+          <div>
+            <dt>Data</dt>
+            <dd>PostgreSQL, Redis, MongoDB, Mongoose</dd>
+          </div>
+          <div>
+            <dt>Systems</dt>
+            <dd>
+              REST, GraphQL, OAuth 2.0, worker pools, webhooks, server-sent
+              events
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="panel split" id="about">
+        <h2>About me<span>.</span></h2>
+        <div>
+          <p>
+            I’m Akhil, a backend engineer at EDGE Industries. I build Python
+            services that run power grid simulations in parallel. I also work on
+            the pipelines that get data ready for tens of thousands of overnight
+            jobs.
+          </p>
+          <p>
+            Before EDGE, I worked on cloud storage at Hexagon. I made it
+            possible to resume an interrupted upload. When a connection drops
+            halfway through a 6 GB file, you get to keep the progress you’ve
+            made.
+          </p>
+          <p>
+            I earned my B.Tech in Computer Science and Engineering at IIT Mandi
+            in 2024. That year, I won first prize at the Yamaha Hackathon for a
+            project that used U-Net to identify grapes in images with 86%
+            precision.
+          </p>
+          <p>
+            Outside of work, I’m usually watching a movie, listening to music,
+            or out on a long ride.
+          </p>
+          <div class="actions">
+            <a
+              href="assets/Akhil-Dekarla-Resume.pdf"
+              download="Akhil-Dekarla-Resume.pdf"
+              class="pill resume"
+              title="Download Resume"
+              ><span>Resume</span
+              ><svg width="18" height="18" aria-hidden="true">
+                <use href="#download" /></svg
+            ></a>
+          </div>
+        </div>
+      </section>
+      <section class="split panel" id="contact" aria-labelledby="contact-title">
+        <h2 id="contact-title">Contact me<span>.</span></h2>
+        <address>
+          <a href="mailto:i.akhild.dev@gmail.com">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <rect x="2" y="4.5" width="20" height="15" rx="2.5" />
+              <path d="m3 6 8 6.2q1 .8 2 0L21 6" />
+            </svg>
+            <span>i.akhild.dev@gmail.com</span>
+            <svg aria-hidden="true"><use href="#outward" /></svg>
+          </a>
+          <a
+            href="https://www.linkedin.com/in/akhil-dekarla-825809223"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                fill-rule="evenodd"
+                d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm2.7 3a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4ZM5.2 9.7V19h3V9.7Zm5 0V19h3v-4.6c0-1.2.3-2.3 1.7-2.3 1.3 0 1.5 1 1.5 2.3V19h3v-5.3c0-2.6-.7-4.3-3.4-4.3-1.5 0-2.4.8-2.9 1.5V9.7Z"
+              />
+            </svg>
+            <span>Connect on LinkedIn</span>
+            <svg aria-hidden="true"><use href="#outward" /></svg>
+          </a>
+        </address>
+      </section>
+      <div class="last-light" aria-hidden="true">
+        <div class="dusk"></div>
+        <div class="moon"></div>
+      </div>
+      <section class="credits" aria-label="Closing credits">
+        <div class="screen">
+          <div class="roll">
+            <div class="credit">
+              <span>Conceptualized by</span>Akhil Dekarla
+            </div>
+            <div class="credit">
+              <span>Burnt tokens on</span>Codex
+            </div>
+            <div class="credit">
+              <span>Work experience</span>EDGE Industries<br />Hexagon
+            </div>
+            <div class="credit">
+              <span>Featured projects</span>Reverse Proxy &amp; Load Balancer<br />Team
+              Issue Tracker<br />Rapidious Recipe Search<br />Distributed Rate
+              Limiter
+            </div>
+            <div class="credit">
+              <span>Original soundtrack</span>Second Gear
+            </div>
+            <div class="end-card">
+              <h2>The End<span>.</span></h2>
+            </div>
+          </div>
+        </div>
+        <button class="credits-control" hidden>
+          <svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor">
+            <path class="pause" d="M4 3h4v14H4zm8 0h4v14h-4z" />
+            <path class="play" d="M5 2l12 8-12 8z" />
+            <path
+              class="again"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              d="M3 2v6h6M3 8a7 7 0 1 1 .5 5"
+            />
+          </svg>
+          <span>Pause credits</span>
+        </button>
+      </section>
+    </main>
+    <footer class="dark">
+      <a href="#home" class="brand" aria-label="Akhil Dekarla home"
+        ><img src="assets/mark.svg" width="66" height="44" alt="" /></a
+      ><a
+        class="profile"
+        href="https://github.com/Akhil4264"
+        target="_blank"
+        rel="noopener"
+        ><svg width="21" height="21" aria-hidden="true">
+          <use href="#github" /></svg
+        >@Akhil4264</a
+      ><button class="replay">Replay intro</button
+      ><a href="#home">Back to top</a>
+    </footer>
+    <dialog aria-labelledby="detail-title">
+      <div class="tow" aria-hidden="true">
+        <div class="cable"></div>
+        <svg
+          class="motorcycle"
+          focusable="false"
+          viewBox="0 0 360 226"
+          fill="#100f0f"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <defs>
+            <linearGradient id="chrome" x2="0" y2="1">
+              <stop stop-color="#fff4d9" />
+              <stop offset=".3" stop-color="#947254" />
+              <stop offset=".53" stop-color="#332723" />
+              <stop offset=".98" stop-color="#b3805b" />
+            </linearGradient>
+            <linearGradient id="tank" x2="0" y2="1">
+              <stop stop-color="#fc6225" />
+              <stop offset=".42" stop-color="#de3915" />
+              <stop offset="1" stop-color="#401606" />
+            </linearGradient>
+            <g id="hub">
+              <circle r="46" fill="none" stroke="#0a0909" stroke-width="14" />
+              <circle r="51" fill="none" stroke="#b68663" stroke-width="1.5" />
+              <circle r="38" fill="none" stroke="#171614" stroke-width="5" />
+              <circle r="40" fill="none" stroke="#af8462" stroke-width="1.6" />
+              <g stroke="#131212" stroke-width="3" fill="none">
+                <path id="spokes" d="M0 37L-5 7L-19 31M0-37L5-7L19-31" />
+                <use href="#spokes" transform="rotate(60)" />
+                <use href="#spokes" transform="rotate(120)" />
+              </g>
+              <circle r="20" fill="#47352b" stroke="#0d0c0b" stroke-width="3" />
+              <circle
+                r="16"
+                fill="none"
+                stroke="#16100c"
+                stroke-width="4"
+                stroke-dasharray="4 5"
+              />
+              <circle r="10" />
+            </g>
+            <g id="shock">
+              <path d="M0 0V68" stroke="#0d0c0c" stroke-width="9" />
+              <path d="M1 0V68" stroke="#93745c" stroke-width="2" />
+              <path
+                d="M0 10V55"
+                stroke="url(#chrome)"
+                stroke-width="13"
+                stroke-dasharray="1 5"
+              />
+            </g>
+            <radialGradient id="glow">
+              <stop stop-color="#ff3500" stop-opacity=".88" />
+              <stop offset="1" stop-color="#ff3400" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="light">
+              <stop stop-color="#ffd48c" stop-opacity=".65" />
+              <stop offset="1" stop-color="#ffeed0" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <ellipse cx="173" cy="223" rx="154" ry="3" opacity=".7" />
+          <g transform="translate(76 170)"><use class="rotor" href="#hub" /></g>
+          <g transform="translate(280 170)">
+            <use class="rotor" href="#hub" />
+          </g>
+          <g stroke="#0e0d0e" fill="none">
+            <path d="M75 158L166 152M75 182L166 175" stroke-width="3" />
+            <path
+              d="M76 170L150 156L217 100L107 102L157 169L205 172Q221 170 221 156L222 101"
+              stroke-width="10"
+            />
+            <path d="M76 170L165 165" stroke-width="10" />
+          </g>
+          <path
+            d="M75 170L165 165M82 160L135 157"
+            stroke="#8a6e53"
+            stroke-width="2"
+          />
+          <path d="M31 130Q66 85 117 120L113 127Q70 94 31 130" />
+          <use href="#shock" transform="translate(110 107) rotate(27)" />
+          <g class="suspension">
+            <path d="M43 112L47 94L114 92L161 105L147 118L62 108L49 123Z" />
+            <path
+              d="M45 94L89 95Q102 89 137 97L168 99L167 107L64 102Z"
+              stroke="#5e4631"
+              stroke-width="1.3"
+            />
+            <path d="M42 100L52 101" stroke="#ff2d09" stroke-width="5" />
+            <ellipse cx="45" cy="100" rx="24" ry="12" fill="url(#glow)" />
+            <path d="M44 100L2 99" stroke="#fa380e" opacity=".7" />
+            <path d="M43 97H52" stroke="#ffb566" stroke-width="2" />
+            <path
+              d="M134 108H203L216 113L203 147L198 167L148 169Z"
+              stroke="#211c19"
+              stroke-width="4"
+            />
+            <path d="M171 118L203 116L199 144L179 148Z" fill="#32271f" />
+            <path
+              d="M178 122H201M180 127H200M180 132H199M182 137H198M182 142H197"
+              stroke="#92705a"
+              stroke-width="2.4"
+            />
+            <circle
+              cx="184"
+              cy="158"
+              r="16"
+              stroke="#705642"
+              stroke-width="2"
+            />
+            <circle cx="184" cy="158" r="11" fill="#2b201e" />
+            <path
+              d="M201 130Q220 131 224 154Q228 182 196 182L119 186L47 177"
+              fill="none"
+              stroke="#0e0e0e"
+              stroke-width="12"
+            />
+            <path
+              d="M208 129Q224 141 222 160Q220 179 198 179L122 182"
+              fill="none"
+              stroke="url(#chrome)"
+              stroke-width="4"
+            />
+            <path
+              d="M120 177L40 161L32 165L33 179L114 188Z"
+              stroke="#3e332c"
+              stroke-width="2"
+            />
+            <path d="M39 164L111 179" stroke="#947253" stroke-width="2" />
+            <path d="M227 85L280 170" stroke="#0a0a0a" stroke-width="12" />
+            <path d="M245 110L276 160" stroke="url(#chrome)" stroke-width="5" />
+            <path d="M260 135L276 161" stroke="#31231b" stroke-width="9" />
+            <path d="M229 139Q264 88 322 128Q262 106 238 150Z" />
+            <path
+              d="M233 135Q263 99 311 123"
+              stroke="#a96743"
+              stroke-width="2"
+              fill="none"
+            />
+            <path d="M237 91L258 95" stroke="#111" stroke-width="12" />
+            <path
+              d="M229 93L241 78L260 75L251 91"
+              stroke="#0e0c0b"
+              stroke-width="4"
+            />
+            <path
+              d="M241 82L248 61L254 56"
+              stroke="#111"
+              stroke-width="2.7"
+              fill="none"
+            />
+            <ellipse
+              cx="256"
+              cy="56"
+              rx="8"
+              ry="4"
+              transform="rotate(-17 256 56)"
+            />
+            <path d="M244 95Q245 80 265 80L268 103Q248 109 244 95Z" />
+            <path d="M266 82L360 70V120L268 102Z" fill="url(#light)" />
+            <ellipse cx="267" cy="92" rx="3" ry="10" fill="#ffe8a6" />
+            <path
+              d="M136 103L167 88Q190 67 214 79L228 94L213 113L180 118L149 108Z"
+              fill="url(#tank)"
+              stroke="#120f0e"
+              stroke-width="4"
+            />
+            <path
+              d="M179 88Q198 72 215 88"
+              fill="none"
+              stroke="#ffb870"
+              stroke-width="2"
+            />
+            <path d="M214 95L198 96L192 100L208 99Z" fill="#fcbd87" />
+            <!-- Helmet, visor and leather jacket -->
+            <path
+              d="M162 40L182 29L202 36L190 59L152 78L135 101L100 94Q107 78 113 63Q127 51 143 44Z"
+            />
+            <path
+              d="M110 79Q119 52 162 43L182 33"
+              stroke="#ff7038"
+              stroke-width="2.6"
+              fill="none"
+            />
+            <path d="M120 67Q141 54 157 53L144 62L117 77Z" fill="#342722" />
+            <path
+              d="M115 74L133 79M113 80L129 85M125 91L142 78"
+              stroke="#48332b"
+              stroke-width="2"
+            />
+            <path
+              d="M181 29Q182 4 208 4Q233 5 235 27L231 47L218 51L188 44Z"
+              stroke="#140e0c"
+              stroke-width="2"
+            />
+            <path d="M185 25Q192 2 214 9L200 12Z" fill="#d19361" />
+            <path d="M211 20L235 23L233 37L216 33Z" fill="#51392f" />
+            <path
+              d="M218 23L234 25M230 27L228 31"
+              stroke="#ffaf69"
+              stroke-width="2"
+            />
+            <circle cx="207" cy="24" r="4" fill="#56463a" />
+            <path
+              d="M171 51L188 78L230 82"
+              stroke="#100f0e"
+              fill="none"
+              stroke-width="20"
+            />
+            <path
+              d="M172 44L193 69L221 76M186 79L201 88"
+              stroke="#bc7341"
+              fill="none"
+              stroke-width="2"
+            />
+            <path d="M220 73L236 74L247 83L241 91L221 86Z" />
+            <!-- Leg and boot -->
+            <path
+              d="M104 85Q92 99 113 107L155 113L128 150L142 161L181 114Q189 101 178 96L132 84Z"
+            />
+            <path
+              d="M110 102L160 109L139 142"
+              fill="none"
+              stroke="#554135"
+              stroke-width="2.5"
+            />
+            <path
+              d="M129 141L148 151L148 161L166 170Q170 178 157 179L120 164Z"
+              stroke="#0b0b0a"
+              stroke-width="3"
+            />
+            <path
+              d="M128 154L141 161M126 160L159 175"
+              stroke="#896346"
+              stroke-width="2"
+            />
+          </g>
+          <circle cx="280" cy="170" r="4" fill="#ae8264" />
+          <circle cx="76" cy="170" r="4" fill="#ae8264" />
+        </svg>
+      </div>
+      <div class="detail-panel">
+        <form method="dialog">
+          <div class="kicker">Project details</div>
+          <button aria-label="Close details" autofocus>×</button>
+        </form>
+        <h2 id="detail-title"></h2>
+        <div class="detail-meta"></div>
+        <div class="description"></div>
+        <div class="actions"></div>
+      </div>
+    </dialog>
+  </body>
+</html>

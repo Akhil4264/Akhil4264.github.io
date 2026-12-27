@@ -1,0 +1,420 @@
+:root {
+  --stars: 0;
+  --sunlight: 1;
+  --moonlight: 0;
+  --zenith: #ffb58a;
+  --haze: #ffe8bd;
+  --light: #fff2d8;
+  --sun: #ff491d;
+  --shade: #2e1f21;
+  --east: 68%;
+  --altitude: 39%;
+  --starlight: url(assets/stars.svg) center top / 660px 400px repeat;
+  --sky: linear-gradient(180deg, var(--zenith), var(--haze) 54%, var(--light));
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      color-mix(in srgb, var(--light) 35%, transparent),
+      color-mix(in srgb, var(--light) 35%, transparent)
+    ),
+    linear-gradient(125deg, var(--light) 10%, transparent 80%), var(--sky);
+}
+.hero {
+  isolation: isolate;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--light) 55%, transparent),
+      transparent 22%
+    ),
+    linear-gradient(100deg, var(--light) 16%, transparent 80%), var(--sky);
+  padding-bottom: max(10vw, 100px);
+  min-height: min(100svh, 78vw);
+}
+.valley {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: min(100%, 56.3vw);
+  pointer-events: none;
+}
+.valley::after,
+.skyline {
+  position: absolute;
+  content: "";
+  inset: 0;
+}
+.valley::after {
+  background: url(assets/road.webp) center / 100% 100%;
+  mix-blend-mode: multiply;
+  mask-image:
+    linear-gradient(155deg, transparent 48%, black 64%),
+    linear-gradient(to right, transparent 40%, black 54%),
+    linear-gradient(transparent 78%, black 96%);
+}
+.skyline {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 33%,
+    86.6% 34.6%,
+    85% 35.4%,
+    84% 36.4%,
+    83% 36%,
+    81.5% 37.9%,
+    80% 39.1%,
+    78.5% 40.1%,
+    77.7% 39.8%,
+    76% 41.7%,
+    75% 43%,
+    74.3% 44.9%,
+    73.4% 45.5%,
+    71.8% 45.7%,
+    70% 45.4%,
+    69% 44.7%,
+    67.6% 43.2%,
+    66.8% 43.7%,
+    66% 42.1%,
+    65.3% 42.6%,
+    64% 42.2%,
+    62.8% 41.4%,
+    61.5% 40.6%,
+    60.8% 41.1%,
+    60.5% 39.6%,
+    59.5% 39.2%,
+    58.6% 41.2%,
+    57% 41.4%,
+    50% 45%,
+    0 100%
+  );
+}
+.skyline::before {
+  opacity: var(--sunlight);
+  position: absolute;
+  content: "";
+  left: var(--east);
+  top: var(--altitude);
+  width: 18%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  inset-inline-end: auto;
+  bottom: auto;
+  background: linear-gradient(
+    var(--sun) 30%,
+    color-mix(in srgb, var(--sun) 75%, var(--haze))
+  );
+  box-shadow: 0 0 7vw 2vw color-mix(in srgb, var(--sun) 24%, transparent);
+}
+.intro {
+  position: relative;
+  z-index: 1;
+}
+.intro p,
+#about p {
+  color: #242221;
+}
+.dark {
+  background: linear-gradient(125deg, #0b0a0ac9, transparent), var(--shade);
+}
+#contact {
+  padding-bottom: 2rem;
+}
+.last-light {
+  position: relative;
+  isolation: isolate;
+  height: clamp(185px, 25vw, 540px);
+}
+.last-light::after,
+.dusk {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.last-light::after {
+  background: url(assets/ridge.webp) center bottom / 100% 100% no-repeat;
+  mix-blend-mode: multiply;
+}
+.dusk {
+  opacity: var(--sunlight);
+  background: radial-gradient(
+    circle at var(--east) calc(var(--altitude) + 6%),
+    var(--sun) 0 7.5%,
+    transparent 7.7%
+  );
+  mask-image: linear-gradient(black 44%, transparent 60%);
+}
+/* Keep overlay scrollbars from covering the bike. */
+@media (forced-colors: none) {
+  html:has(.route:not([hidden])) {
+    scrollbar-width: none;
+  }
+  html:has(.route:not([hidden]))::-webkit-scrollbar {
+    display: none;
+  }
+}
+.route {
+  --position: 0%;
+  position: fixed;
+  z-index: 6;
+  width: clamp(34px, 5vw, 56px);
+  right: max(0px, calc((var(--gutter) - 56px) / 2));
+  top: max(16svh, 100px);
+  bottom: max(17svh, 115px);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+}
+.on-set .route,
+html:has(.menu[aria-expanded="true"]) .route {
+  display: none;
+}
+.trail,
+.trail::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+}
+.trail {
+  background: repeating-linear-gradient(
+    to bottom,
+    #19161599 0 6px,
+    transparent 6px 13px
+  );
+  filter: drop-shadow(0 0 1px #fff9df) drop-shadow(0 0 1px #fff9df)
+    drop-shadow(0 0 1px #fff9df);
+}
+.trail::before {
+  content: "";
+  height: var(--position);
+  background: #f34014;
+}
+.trail::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: -3px;
+  width: 8px;
+  height: 8px;
+  background: var(--ink);
+  border-radius: 50%;
+}
+.rider {
+  cursor: grab;
+  position: absolute;
+  width: clamp(20px, 2.4vw, 38px);
+  left: 50%;
+  top: var(--position);
+  transform: translate(-50%, -50%);
+  overflow: visible;
+  filter: drop-shadow(0 2px 3px #170b0a55);
+  transition: rotate 0.25s;
+  transform-origin: 0 0;
+}
+.route.reverse .rider {
+  rotate: 180deg;
+}
+.route:active,
+.route:active .rider {
+  cursor: grabbing;
+}
+@media (max-width: 1000px) {
+  .route {
+    right: 0;
+    width: var(--gutter);
+  }
+  .hero {
+    padding-bottom: 17vw;
+    min-height: min(97svh, 103vw);
+  }
+  .valley {
+    height: 67vw;
+  }
+}
+@media (max-width: 800px) {
+  .hero {
+    padding-bottom: 22vw;
+  }
+  .valley {
+    height: 69vw;
+  }
+  .panel {
+    padding-right: max(40px, var(--gutter));
+  }
+}
+@media (max-width: 650px) {
+  .hero {
+    background: linear-gradient(var(--light) 26%, transparent 80%), var(--sky);
+    min-height: 0;
+    padding-bottom: 82vw;
+  }
+  .valley {
+    width: 146%;
+    height: 78vw;
+  }
+  .skyline::before {
+    width: 18%;
+  }
+  footer {
+    padding-right: 40px;
+  }
+  .route {
+    width: 30px;
+    top: 106px;
+    bottom: 104px;
+  }
+  .rider {
+    width: 20px;
+  }
+  .intro {
+    padding-right: 14px;
+  }
+  .intro p {
+    max-width: 32ch;
+  }
+  .actions {
+    gap: 1rem;
+  }
+  .opening[hidden] ~ .player {
+    padding: 5px;
+    right: 10px;
+  }
+  .opening[hidden] ~ .player .equalizer {
+    display: none;
+  }
+  .last-light::after {
+    background-size: 145% 100%;
+  }
+  .dusk {
+    background: radial-gradient(
+      circle at calc(var(--east) - 7%) calc(var(--altitude) + 6%),
+      var(--sun) 0 15%,
+      transparent 15.4%
+    );
+  }
+}
+@media (max-height: 420px) {
+  .route {
+    top: 50px;
+    bottom: 95px;
+  }
+}
+
+/* The landscape stays in place as dusk gives way to moonlight. */
+.hero::before,
+.last-light::before,
+body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--starlight);
+  opacity: var(--stars);
+  pointer-events: none;
+}
+.hero::before {
+  mask-image: linear-gradient(180deg, black 12%, transparent 55%);
+}
+body::after {
+  position: fixed;
+  z-index: -1;
+  opacity: calc(var(--stars) * 0.38);
+}
+.last-light::before {
+  mask-image: linear-gradient(black 28%, transparent 46%);
+}
+.valley::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 55% 64% at 79% 79%,
+    #97baf2,
+    transparent 92%
+  );
+  opacity: calc(0.88 * var(--stars));
+  mask-image: linear-gradient(90deg, transparent 34%, black 66%);
+}
+.skyline::after,
+.moon {
+  content: "";
+  position: absolute;
+  width: 9%;
+  aspect-ratio: 1;
+  left: var(--moon-x);
+  top: var(--moon-height);
+  opacity: var(--moonlight);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: url(assets/moon.svg) center/cover;
+  box-shadow:
+    0 0 1.4vw 0.2vw #d9edff45,
+    0 0 6vw 1vw #bed9ff50,
+    0 0 12vw 4vw #85baff30;
+}
+.moon {
+  width: clamp(46px, 6vw, 126px);
+  left: calc(var(--moon-x) - 11%);
+  top: calc(12% + var(--moon-height) * 0.59);
+}
+.last-light {
+  mask-image: linear-gradient(transparent, black 11%);
+  background:
+    radial-gradient(
+      ellipse 75% 55% at 60% 76%,
+      rgb(135 175 230 / calc(0.72 * var(--stars))),
+      transparent
+    ),
+    var(--sky);
+}
+.night :is(.hero, .split, dialog) {
+  --ink: #faf7f1;
+  --paper: #0d152c;
+  --rule: 1px solid #d3deff40;
+  --red: #ff613c;
+  color: var(--ink);
+}
+.night :is(.intro p, #about p, dialog p) {
+  color: #f2f4ff;
+}
+
+.night header .brand img {
+  filter: brightness(0) invert(1);
+}
+.night .pill:hover {
+  background: #ffb89b;
+}
+.night .trail {
+  background: repeating-linear-gradient(
+    to bottom,
+    #eaf2ff 0 6px,
+    transparent 6px 13px
+  );
+  filter: none;
+}
+.night .trail::after {
+  background: #ffd8c2;
+}
+.night .rider {
+  filter: drop-shadow(0 0 6px #ffb77375);
+}
+@media (max-width: 650px) {
+  .skyline::after {
+    width: 12%;
+  }
+  .hero::before {
+    mask-image: linear-gradient(transparent 25%, black 67%, transparent 83%);
+  }
+  .valley::before {
+    mask-image: none;
+  }
+}

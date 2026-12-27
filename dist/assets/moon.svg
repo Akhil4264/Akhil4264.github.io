@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="surface" cx=".34" cy=".28" r=".78">
+      <stop stop-color="#fffef1"/>
+      <stop offset=".76" stop-color="#ecf4ff"/>
+      <stop offset="1" stop-color="#c8dbf8"/>
+    </radialGradient>
+    <clipPath id="edge"><circle r="100" cx="100" cy="100"/></clipPath>
+    <filter id="texture" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence baseFrequency=".066" numOctaves="4" seed="42" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="32" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <circle cx="100" cy="100" r="100" fill="url(#surface)"/>
+  <g clip-path="url(#edge)" fill="#718db8">
+    <g filter="url(#texture)" opacity=".25">
+      <path d="M5 83L15 48L38 32L44 11L57 24L88 24L99 40L91 56L106 64L85 71L84 91L72 101L52 92L54 121L31 128L24 110L5 101Z"/>
+      <path d="M122 49L126 37L147 40L153 59L145 65L158 68L165 89L179 83L186 94L159 109L142 95L127 102L121 85L106 81L103 65Z"/>
+      <path d="M68 135L76 112L103 117L110 138L99 151L83 149L79 165L61 153Z"/>
+      <path d="M162 138L190 124L198 139L175 171L139 193L137 173Z"/>
+    </g>
+    <g opacity=".14">
+      <circle cx="170" cy="57" r="10"/><circle cx="117" cy="31" r="5"/>
+      <circle cx="33" cy="138" r="8"/><circle cx="49" cy="151" r="4"/>
+      <circle cx="128" cy="162" r="6"/><circle cx="118" cy="131" r="3"/>
+    </g>
+  </g>
+</svg>
