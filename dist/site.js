@@ -81,23 +81,47 @@ const employers = {
     body: [
       [
         "Power grid analysis",
-        "Each grid simulation used to start a new worker. I kept Python and OpenDSS workers running so they could process one circuit after another. In a 200-job benchmark, throughput increased 6.1×.",
+        "Extended the Load Flow Analysis (LFA) engine to support hybrid networks containing substations and internal L2 assets. Optimized network construction through topology caching and incremental switch updates. Reused persistent Python/OpenDSS workers, achieving ",
+        { strong: "6.1× throughput" },
+        " in a 200-job benchmark.",
       ],
       [
-        "Data pipelines",
-        "I removed a slow merge and separated staging from ingestion across seven pipelines. Processing time fell from one hour to 15 minutes. I also distributed writes across three data lakes, keeping retries and duplicate checks in place.",
+        "Backend APIs",
+        "Developed REST APIs for vendor integrations and data ingestion, supporting JSON, CSV, Excel, Parquet and URL-based imports. Implemented distributed rate limits and request quotas to handle traffic bursts and expensive imports.",
       ],
       [
-        "Overnight processing",
-        "I made background queues wait until the data lake was ready, preventing startup failures across more than 30,000 overnight jobs. Moving noncritical metric writes out of the main processing path reduced database resource usage from 100% to 60% during the three-hour window.",
+        "ETL pipelines",
+        "Built reusable normalization and extrapolation pipelines supporting seven vendors and processing approximately ",
+        { strong: "60 million rows daily" },
+        ". Decoupled staging from ingestion using S3 and RabbitMQ, reducing processing time from ",
+        { strong: "60 minutes to 10–15 minutes" },
+        ".",
       ],
       [
-        "Ingestion APIs",
-        "I added shared quotas and request limits to two APIs so bursts of traffic and expensive imports could be throttled with HTTP 429 responses.",
+        "Data platform",
+        "Integrated DuckDB, DuckLake and SeaweedFS. Designed asynchronous ingestion using RabbitMQ and Broadway consumers, separating raw data, normalized records and internal metrics into three lakes to prevent concurrent write conflicts.",
       ],
       [
-        "Vendor data",
-        "I built a pipeline to standardize feeds from seven vendors and fill gaps across about 60 million rows a day. I also moved roughly 5 GB of daily metric writes from PostgreSQL to the data lake.",
+        "Infrastructure",
+        "Set up and maintained Gust, RabbitMQ, DuckLake, DuckDB and SeaweedFS using Docker Compose. Built Linux binaries for Gust, configured distributed scheduling and managed service upgrades and troubleshooting.",
+      ],
+      [
+        "Dashboards",
+        "Built end-to-end outage dashboards showing financial impact, outage duration, SAIFI and SAIDI across jurisdiction hierarchies. Developed SQL views and TimescaleDB continuous aggregates for hourly, daily, weekly, monthly and yearly reporting.",
+      ],
+      [
+        "Map visualizations",
+        "Developed interactive grid maps with dynamic layer coloring to visualize network assets, outages and operational metrics across geographical regions.",
+      ],
+      [
+        "Performance optimization",
+        "Moved approximately ",
+        { strong: "5 GB of daily LFA metrics" },
+        " from PostgreSQL to asynchronous data lake storage. Reduced database resource usage from approximately 90% to 40% through caching, worker optimization and serialized writes.",
+      ],
+      [
+        "Monitoring and reliability",
+        "Monitored overnight LFA and ETL jobs, investigated production failures and validated output metrics. Added service readiness checks and exponential retries to prevent scheduled jobs from starting before the application, data lake or RabbitMQ was ready.",
       ],
     ],
   },
@@ -107,15 +131,23 @@ const employers = {
     body: [
       [
         "Cloud storage SDK",
-        "I built cross-platform C++17 components for 13 cloud storage providers. Each provider implemented a common interface, so the three teams using the SDK could add a provider without rewriting their application code.",
+        "Developed components of a ",
+        { strong: "C++17 cloud-storage SDK" },
+        " supporting ",
+        { strong: "13 cloud providers" },
+        ", enabling consistent access to storage services across platforms. The SDK was used by three internal teams.",
       ],
       [
-        "Parallel uploads",
-        "I split large files into parts and uploaded them concurrently. A 6 GB upload took 2.5 minutes instead of seven. I added progress tracking, retries with backoff and resumable sessions so a lost connection didn’t force a full restart.",
+        "OAuth and API integrations",
+        "Implemented ",
+        { strong: "OAuth 2.0 authentication and session recovery" },
+        " for REST and GraphQL integrations, supporting authenticated communication with cloud storage providers.",
       ],
       [
-        "Authentication and testing",
-        "I integrated OAuth 2.0 and session recovery for REST and GraphQL APIs. I verified changes with GoogleTest and SonarQube, using TeamCity for continuous integration and CMake and Conan for builds.",
+        "Upload performance",
+        "Optimized multipart file uploads, reducing the upload time for a ",
+        { strong: "6 GB file from 7 minutes to 2.5 minutes" },
+        ".",
       ],
     ],
   },
@@ -134,7 +166,7 @@ function sourceLink([label, repo]) {
 }
 
 function renderSection(item) {
-  const [heading, text] = Array.isArray(item) ? item : [null, item];
+  const [heading, ...parts] = Array.isArray(item) ? item : [null, item];
   const section = document.createElement("div");
   if (heading) {
     const title = document.createElement("h3");
@@ -142,7 +174,15 @@ function renderSection(item) {
     section.append(title);
   }
   const paragraph = document.createElement("p");
-  paragraph.textContent = text;
+  for (const part of parts) {
+    if (typeof part === "string") {
+      paragraph.append(part);
+      continue;
+    }
+    const emphasis = document.createElement("strong");
+    emphasis.textContent = part.strong;
+    paragraph.append(emphasis);
+  }
   section.append(paragraph);
   return section;
 }
