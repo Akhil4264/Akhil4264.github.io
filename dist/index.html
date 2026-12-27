@@ -22,8 +22,8 @@
     <script src="paper.js?v=16" defer></script>
     <script src="site.js?v=18" defer></script>
     <link rel="stylesheet" href="cinema.css?v=18" />
-    <link rel="stylesheet" href="journey.css?v=15" />
-    <script src="journey.js?v=15" defer></script>
+    <link rel="stylesheet" href="journey.css?v=16" />
+    <script src="journey.js?v=16" defer></script>
     <script>
       if (!location.hash || location.hash === "#home")
         document.documentElement.classList.add("on-set");
@@ -321,6 +321,7 @@
       hidden
     >
       <div class="trail"></div>
+      <div class="lit-trail" aria-hidden="true"></div>
       <svg
         class="rider"
         viewBox="0 0 44 76"
@@ -330,6 +331,29 @@
         stroke-linejoin="round"
         stroke-linecap="round"
       >
+        <defs>
+          <radialGradient id="rider-headlight" cx="50%" cy="0%" r="100%">
+            <stop stop-color="#fff5cb" stop-opacity=".8" />
+            <stop offset=".38" stop-color="#ffe4a4" stop-opacity=".34" />
+            <stop offset="1" stop-color="#ffce82" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="rider-taillight">
+            <stop stop-color="#ff3728" stop-opacity=".86" />
+            <stop offset=".47" stop-color="#f8251c" stop-opacity=".33" />
+            <stop offset="1" stop-color="#ec1119" stop-opacity="0" />
+          </radialGradient>
+          <filter id="rider-beam-soften" x="-50%" width="200%" y="-20%" height="140%">
+            <feGaussianBlur stdDeviation="4" />
+          </filter>
+        </defs>
+        <g class="rider-lights" stroke="none">
+          <path
+            d="M18 63H26L59 186Q22 200-15 186Z"
+            fill="url(#rider-headlight)"
+            filter="url(#rider-beam-soften)"
+          />
+          <ellipse cx="22" cy="1" rx="25" ry="27" fill="url(#rider-taillight)" />
+        </g>
         <g stroke="#fff3dc" stroke-width="3" paint-order="stroke">
           <rect x="16" y="1" width="12" height="74" rx="5" />
           <path
@@ -357,6 +381,10 @@
           stroke="#fff6df"
           stroke-width="3"
         />
+        <g class="rider-lights" stroke-width="3.5">
+          <path d="M17 10H27" stroke="#ff3d35" />
+          <path d="M18 62H26" stroke="#fff4c4" />
+        </g>
       </svg>
     </div>
     <a class="skip" href="#projects">Skip to projects</a>

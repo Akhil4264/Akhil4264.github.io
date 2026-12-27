@@ -103,10 +103,13 @@
     const dayHour = hour < 24 ? hour : hour - 24;
     const progress = clamp((dayHour - 6) / 13.5);
     const night = clamp((hour - 19) / 2.5) * clamp((29.5 - hour) / 3.5);
+    // Reach full headlight visibility as the page switches to its night palette.
+    const routeDarkness = clamp((hour - 19.15) / 0.9) * clamp((29 - hour) / 0.8);
     const moon = clamp((hour - 19.5) / 9.5);
     const sunrise = clamp(dayHour - 5);
     page.classList.toggle("night", hour >= 20.05 && hour < 28.21);
     page.style.setProperty("--stars", night);
+    page.style.setProperty("--route-darkness", routeDarkness);
     page.style.setProperty(
       "--sunlight",
       sunrise * clamp((19.7 - dayHour) / 0.9),

@@ -2,6 +2,7 @@
   --stars: 0;
   --sunlight: 1;
   --moonlight: 0;
+  --route-darkness: 0;
   --zenith: #ffb58a;
   --haze: #ffe8bd;
   --light: #fff2d8;
@@ -162,6 +163,10 @@ body::before {
 }
 .route {
   --position: 0%;
+  --rider-width: clamp(20px, 2.4vw, 38px);
+  --beam-direction: to bottom;
+  --beam-start: calc(var(--position) + var(--rider-width) * 0.55);
+  --beam-reach: calc(var(--rider-width) * 3.1);
   position: fixed;
   z-index: 6;
   width: clamp(34px, 5vw, 56px);
@@ -177,6 +182,7 @@ html:has(.menu[aria-expanded="true"]) .route {
   display: none;
 }
 .trail,
+.lit-trail,
 .trail::before {
   position: absolute;
   top: 0;
@@ -186,6 +192,7 @@ html:has(.menu[aria-expanded="true"]) .route {
   transform: translateX(-50%);
 }
 .trail {
+  opacity: calc(1 - var(--route-darkness));
   background: repeating-linear-gradient(
     to bottom,
     #19161599 0 6px,
@@ -209,10 +216,30 @@ html:has(.menu[aria-expanded="true"]) .route {
   background: var(--ink);
   border-radius: 50%;
 }
+.route.reverse {
+  --beam-direction: to top;
+  --beam-start: calc(100% - var(--position) + var(--rider-width) * 0.55);
+}
+.lit-trail {
+  pointer-events: none;
+  opacity: var(--route-darkness);
+  background: repeating-linear-gradient(
+    to bottom,
+    #fff0c9 0 6px,
+    transparent 6px 13px
+  );
+  mask-image: linear-gradient(
+    var(--beam-direction),
+    transparent var(--beam-start),
+    black calc(var(--beam-start) + 7px),
+    rgb(0 0 0 / 0.65) calc(var(--beam-start) + var(--beam-reach) * 0.48),
+    transparent calc(var(--beam-start) + var(--beam-reach))
+  );
+}
 .rider {
   cursor: grab;
   position: absolute;
-  width: clamp(20px, 2.4vw, 38px);
+  width: var(--rider-width);
   left: 50%;
   top: var(--position);
   transform: translate(-50%, -50%);
@@ -220,6 +247,10 @@ html:has(.menu[aria-expanded="true"]) .route {
   filter: drop-shadow(0 2px 3px #170b0a55);
   transition: rotate 0.25s;
   transform-origin: 0 0;
+}
+.rider-lights {
+  opacity: var(--route-darkness);
+  pointer-events: none;
 }
 .route.reverse .rider {
   rotate: 180deg;
@@ -269,12 +300,10 @@ html:has(.menu[aria-expanded="true"]) .route {
     padding-right: 40px;
   }
   .route {
+    --rider-width: 20px;
     width: 30px;
     top: 106px;
     bottom: 104px;
-  }
-  .rider {
-    width: 20px;
   }
   .intro {
     padding-right: 14px;
@@ -392,20 +421,6 @@ body::after {
 }
 .night .pill:hover {
   background: #ffb89b;
-}
-.night .trail {
-  background: repeating-linear-gradient(
-    to bottom,
-    #eaf2ff 0 6px,
-    transparent 6px 13px
-  );
-  filter: none;
-}
-.night .trail::after {
-  background: #ffd8c2;
-}
-.night .rider {
-  filter: drop-shadow(0 0 6px #ffb77375);
 }
 @media (max-width: 650px) {
   .skyline::after {
